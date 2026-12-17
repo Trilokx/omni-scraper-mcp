@@ -1,6 +1,6 @@
 # Quickstart
 
-Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/) (plain `pip` works too).
+Requirements: Python 3.11.5+ and [uv](https://docs.astral.sh/uv/) (plain `pip` works too).
 macOS, Linux and Windows are supported; commands are the same unless noted. The package is
 **not on PyPI**: install it from GitHub or a clone.
 
