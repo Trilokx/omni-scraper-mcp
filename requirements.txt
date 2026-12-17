@@ -8,4 +8,4 @@ rich>=13.7,<14
 feedparser>=6.0,<7
 beautifulsoup4>=4.12,<5
 lxml>=5.2,<7
-mcp>=1.2,<2
+mcp>=1.2,<3
