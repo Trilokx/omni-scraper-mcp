@@ -1,0 +1,38 @@
+[project]
+name = "omni-scraper"
+version = "0.1.0"
+description = "Multi-source research and data collection for AI agents: one local MCP server with unified connectors and a normalized evidence schema."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27,<1",
+  "pydantic>=2.8,<3",
+  "pydantic-settings>=2.4,<3",
+  "python-dotenv>=1.0,<2",
+  "rich>=13.7,<14",
+  "feedparser>=6.0,<7",
+  "beautifulsoup4>=4.12,<5",
+  "lxml>=5.2,<6",
+  "playwright>=1.45,<2",
+  "mcp>=1.2,<2",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+exclude = ["vendor"]
+
+[tool.mypy]
+exclude = ["^vendor/"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["feedparser", "feedparser.*"]
+ignore_missing_imports = true
+[project.urls]
+Homepage = "https://github.com/Trilokx/omni-scraper-mcp"
+Repository = "https://github.com/Trilokx/omni-scraper-mcp"
+Issues = "https://github.com/Trilokx/omni-scraper-mcp/issues"

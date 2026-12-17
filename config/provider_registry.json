@@ -1,0 +1,241 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-09-20",
+  "providers": {
+    "brightdata": {
+      "display_name": "Bright Data",
+      "status": "official-upstream",
+      "transport": "remote-mcp",
+      "endpoints": {
+        "remote_mcp": "https://mcp.brightdata.com/mcp?token={BRIGHTDATA_API_TOKEN}",
+        "local_mcp": "npx @brightdata/mcp",
+        "rest": "https://api.brightdata.com"
+      },
+      "auth": {
+        "env_vars": ["BRIGHTDATA_API_TOKEN", "BRIGHTDATA_MCP_URL"],
+        "note": "The hosted MCP accepts the token as a URL parameter; the local server uses API_TOKEN."
+      },
+      "capabilities": [
+        "web-search",
+        "page-scraping",
+        "structured-data-extraction",
+        "browser-automation",
+        "social-media-data",
+        "ecommerce-data",
+        "business-intelligence",
+        "geo-and-llm-visibility",
+        "package-registry-data"
+      ],
+      "workflows": [
+        "real-time-research",
+        "competitor-research",
+        "price-comparison",
+        "review-mining",
+        "social-monitoring",
+        "rag-source-collection"
+      ],
+      "skills": [
+        {
+          "name": "Bright Data MCP skill collection",
+          "url": "https://github.com/brightdata/skills",
+          "count": 21
+        }
+      ],
+      "docs": [
+        "https://github.com/brightdata/brightdata-mcp",
+        "https://docs.brightdata.com/ai/mcp-server/overview",
+        "https://docs.brightdata.com/ai/mcp-server/tools"
+      ],
+      "repository": "https://github.com/brightdata/brightdata-mcp",
+      "current_omni_coverage": "curated: provider MCP discovery plus search and scrape passthrough"
+    },
+    "apify": {
+      "display_name": "Apify",
+      "status": "official-upstream",
+      "transport": "remote-mcp-and-rest",
+      "endpoints": {
+        "remote_mcp": "https://mcp.apify.com",
+        "stdio_mcp": "npx @apify/actors-mcp-server",
+        "rest": "https://api.apify.com/v2"
+      },
+      "auth": {
+        "env_vars": ["APIFY_API_TOKEN", "APIFY_MCP_URL"],
+        "note": "Hosted MCP supports OAuth or Authorization: Bearer <APIFY_TOKEN>; REST uses the same token."
+      },
+      "capabilities": [
+        "actor-discovery",
+        "actor-execution",
+        "actor-runs",
+        "dataset-storage",
+        "key-value-storage",
+        "actor-tasks",
+        "schedules",
+        "apify-documentation"
+      ],
+      "workflows": [
+        "google-maps-extraction",
+        "social-scraping",
+        "ecommerce-extraction",
+        "rag-web-browsing",
+        "run-monitoring",
+        "scheduled-actor-runs"
+      ],
+      "skills": [],
+      "docs": [
+        "https://github.com/apify/apify-mcp-server",
+        "https://docs.apify.com/platform/integrations/mcp"
+      ],
+      "repository": "https://github.com/apify/apify-mcp-server",
+      "current_omni_coverage": "curated: default Google Maps actor plus generic synchronous actor execution"
+    },
+    "scrapecreators": {
+      "display_name": "ScrapeCreators",
+      "status": "official-upstream",
+      "transport": "remote-mcp-and-rest",
+      "endpoints": {
+        "remote_mcp": "https://api.scrapecreators.com/mcp",
+        "rest": "https://api.scrapecreators.com"
+      },
+      "auth": {
+        "env_vars": ["SCRAPECREATORS_API_KEY"],
+        "note": "Hosted MCP supports OAuth or x-api-key; REST uses x-api-key."
+      },
+      "capabilities": [
+        "social-profile-search",
+        "post-and-reel-search",
+        "comments",
+        "transcripts",
+        "trending-content",
+        "ad-libraries",
+        "account-usage",
+        "creator-tools"
+      ],
+      "workflows": [
+        "social-media-research",
+        "creator-monitoring",
+        "competitor-teardown",
+        "ad-library-research",
+        "comment-mining",
+        "transcript-analysis"
+      ],
+      "skills": [
+        {
+          "name": "ScrapeCreators social media research skills",
+          "url": "https://github.com/ScrapeCreators/social-media-research-skills",
+          "count": null
+        }
+      ],
+      "docs": [
+        "https://docs.scrapecreators.com/integrations/mcp",
+        "https://docs.scrapecreators.com/integrations/agent-skill",
+        "https://docs.scrapecreators.com/integrations/cli"
+      ],
+      "repository": "https://github.com/ScrapeCreators/social-media-research-skills",
+      "current_omni_coverage": "curated: TikTok, Instagram, Threads, Reddit and Pinterest search adapters"
+    },
+    "last30days": {
+      "display_name": "Last30Days",
+      "status": "vendored-open-source",
+      "transport": "local-cli-and-mcp",
+      "endpoints": {
+        "local_mcp": "vendor/last30days-skill/mcp/bin/last30days-pp-mcp",
+        "cli": "vendor/last30days-skill/skills/last30days/scripts/last30days.py"
+      },
+      "auth": {
+        "env_vars": ["LAST30DAYS_PYTHON", "LAST30DAYS_ENGINE", "OPENROUTER_API_KEY", "SCRAPECREATORS_API_KEY", "APIFY_API_TOKEN", "BRIGHTDATA_API_KEY"],
+        "note": "The engine is MIT-licensed and can use multiple optional provider credentials."
+      },
+      "capabilities": [
+        "multi-source-research",
+        "discovery",
+        "drill-down",
+        "watchlist",
+        "briefings",
+        "source-preflight",
+        "local-corpus",
+        "report-json"
+      ],
+      "workflows": [
+        "research-topic",
+        "discover-trends",
+        "drill-into-report",
+        "watchlist-run",
+        "daily-briefing",
+        "preflight"
+      ],
+      "skills": [
+        {
+          "name": "Vendored Last30Days skill",
+          "url": "vendor/last30days-skill/skills/last30days/SKILL.md",
+          "count": 1
+        }
+      ],
+      "docs": [
+        "https://github.com/mvanhorn/last30days-skill",
+        "vendor/last30days-skill/CONFIGURATION.md"
+      ],
+      "repository": "https://github.com/mvanhorn/last30days-skill",
+      "current_omni_coverage": "engine run plus diagnostics; upstream MCP research/preflight tools are represented separately"
+    },
+    "openrouter": {
+      "display_name": "OpenRouter",
+      "status": "official-upstream",
+      "transport": "rest",
+      "endpoints": {
+        "api": "https://openrouter.ai/api",
+        "jev_decisions": "https://openrouter.ai/api/alpha/decisions"
+      },
+      "auth": {
+        "env_vars": ["OPENROUTER_API_KEY"],
+        "note": "Bearer token authentication."
+      },
+      "capabilities": [
+        "model-routing",
+        "typesafe-jev-decisions",
+        "perplexity-sonar-fallback"
+      ],
+      "workflows": [
+        "jev-evaluation",
+        "model-fallback"
+      ],
+      "skills": [],
+      "docs": [
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/models"
+      ],
+      "repository": null,
+      "current_omni_coverage": "used by the Jev evaluator and Last30Days reasoning provider"
+    },
+    "typesafe": {
+      "display_name": "TypeSafe Jev",
+      "status": "direct-api-route-planned",
+      "transport": "rest",
+      "endpoints": {
+        "docs": "https://docs.typesafe.ai/introduction",
+        "openrouter_route": "https://openrouter.ai/api/alpha/decisions"
+      },
+      "auth": {
+        "env_vars": ["TYPESAFE_API_KEY", "OPENROUTER_API_KEY"],
+        "note": "The current Omni integration uses OpenRouter; a direct TypeSafe route requires separate verification."
+      },
+      "capabilities": [
+        "typed-decisions",
+        "noul",
+        "choice",
+        "score",
+        "confidence"
+      ],
+      "workflows": [
+        "opportunity-evaluation",
+        "b2b-gap-evaluation",
+        "document-scoring"
+      ],
+      "skills": [],
+      "docs": [
+        "https://docs.typesafe.ai/introduction"
+      ],
+      "repository": null,
+      "current_omni_coverage": "Jev model through OpenRouter plus local deterministic fallback"
+    }
+  }
+}

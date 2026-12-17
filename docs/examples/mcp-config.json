@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "omni-scraper": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/omni-scraper-mcp", "python", "mcp_server.py"]
+    }
+  }
+}
