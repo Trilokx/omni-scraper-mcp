@@ -1,0 +1,67 @@
+{
+  "market_opportunity_scanner": {
+    "description": "Detects urgent pain, active demand, trend acceleration and commercial intent.",
+    "positive_keywords": {
+      "manual process": 3,
+      "too expensive": 3,
+      "wasting time": 3,
+      "no solution": 3,
+      "workaround": 2,
+      "urgent": 2,
+      "revenue": 2,
+      "compliance": 2,
+      "scaling": 2,
+      "automation": 2,
+      "looking for": 2,
+      "recommend": 1,
+      "alternative": 1,
+      "api": 1,
+      "integration": 1
+    },
+    "negative_keywords": {
+      "free forever": -2,
+      "just curious": -2,
+      "no budget": -3,
+      "student project": -2
+    },
+    "minimum_score": 5,
+    "weights": {
+      "engagement": 0.15,
+      "recency": 0.20,
+      "commercial_intent": 0.45,
+      "frequency": 0.20
+    }
+  },
+  "b2b_software_gaps": {
+    "description": "Finds missing features, support failures, pricing frustration and migration intent in B2B software discussions.",
+    "positive_keywords": {
+      "missing feature": 4,
+      "does not support": 3,
+      "no integration": 3,
+      "support is terrible": 4,
+      "support never responds": 4,
+      "pricing is insane": 3,
+      "too many seats": 3,
+      "migrating from": 4,
+      "switching to": 3,
+      "bug": 2,
+      "roadmap": 2,
+      "enterprise": 2,
+      "sso": 2,
+      "audit log": 2,
+      "api limit": 3
+    },
+    "negative_keywords": {
+      "love everything": -2,
+      "works perfectly": -2,
+      "no issues": -2
+    },
+    "minimum_score": 6,
+    "weights": {
+      "engagement": 0.10,
+      "recency": 0.15,
+      "commercial_intent": 0.55,
+      "frequency": 0.20
+    }
+  }
+}

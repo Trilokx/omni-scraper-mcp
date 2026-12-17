@@ -1,0 +1,7 @@
+{
+  "rss_feeds": {
+    "hn_new": "https://hnrss.org/newest",
+    "arxiv_cs_ai": "https://rss.arxiv.org/rss/cs.AI",
+    "github_blog": "https://github.blog/feed/"
+  }
+}

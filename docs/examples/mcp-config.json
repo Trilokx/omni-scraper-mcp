@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "omni-scraper": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/Trilokx/omni-scraper-mcp", "omni-scraper-mcp"]
+    }
+  }
+}

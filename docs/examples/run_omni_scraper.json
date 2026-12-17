@@ -1,0 +1,32 @@
+{
+  "scrape": {
+    "query": "model context protocol",
+    "documents": [
+      {
+        "id": "hackernews:0000001",
+        "source": "hackernews",
+        "title": "Example: building a local MCP server",
+        "content": "",
+        "url": "https://example.invalid/hn/0000001",
+        "timestamp": "2026-01-01T12:00:00Z",
+        "metrics": {"engagement": 120.0, "sentiment_score": null},
+        "raw_metadata": {"points": 100, "comments": 20}
+      },
+      {
+        "id": "arxiv:0000.00001",
+        "source": "arxiv",
+        "title": "Example: Tool use for research agents",
+        "content": "Synthetic abstract.",
+        "url": "https://example.invalid/arxiv/0000.00001",
+        "timestamp": "2026-01-01T09:00:00Z",
+        "metrics": {"engagement": 0.0, "sentiment_score": null},
+        "raw_metadata": {}
+      }
+    ],
+    "errors": [
+      {"source": "github", "message": "rate limited (synthetic example)", "retryable": true}
+    ],
+    "metadata": {"attempts": ["fast"], "sources": ["hackernews", "arxiv", "github"]}
+  },
+  "evaluation": null
+}
