@@ -82,7 +82,7 @@ More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Quickstart
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/) (or plain `pip`). Works the
+Requires Python 3.11.5+ and [uv](https://docs.astral.sh/uv/) (or plain `pip`). Works the
 same on macOS, Linux and Windows. The package is **not published on PyPI**; install it
 from GitHub or from a clone.
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Security
+- Dependency floors raised for open Dependabot alerts: `lxml>=6.2`, `pytest>=9.0.3` (with
+  `pytest-asyncio>=1.3`), and `requires-python>=3.11.5` so the lock resolves only the patched
+  `soupsieve` 4.x.
+
 ### Packaging and install
 - Installable package `omni-scraper-mcp` (hatchling): console scripts `omni-scraper-mcp`
   (stdio MCP server) and `omni-scraper` (CLI). Works with `uvx --from git+...`, `uv tool
