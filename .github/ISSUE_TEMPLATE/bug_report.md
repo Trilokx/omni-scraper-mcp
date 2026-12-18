@@ -14,6 +14,6 @@ labels: bug
 - OS:
 - Python version:
 - Omni Scraper commit or version:
-- MCP client (Claude Code / Claude Desktop / Cursor / Codex / CLI):
+- MCP client (name and version) or CLI:
 
 **Logs** (remove tokens, cookies and personal data first)

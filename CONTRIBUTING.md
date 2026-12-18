@@ -4,6 +4,9 @@ Thanks for improving Omni Scraper.
 
 ## Development
 
+See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for the project layout, common tasks and
+release process.
+
 ```bash
 uv sync                      # base install plus dev tools; add --extra browser if you work on the browser route
 uv run pytest -q --cov       # coverage gate: 60 %
@@ -11,8 +14,10 @@ uv run ruff check .
 uv run mypy .
 ```
 
-The commands are identical in PowerShell. Code lives in the `omni_scraper` package. Tests must pass without network access and
-without real API keys; mock HTTP with `httpx` or a fake client (see `tests/`).
+The commands are identical in PowerShell. Code lives in the `omni_scraper` package. Tests
+must pass without network access and without real API keys; mock HTTP with `httpx` or a
+fake client (see `tests/`). CI runs tests, lint, type checks, a wheel build and smoke test,
+a dependency audit and a full-history secret scan (see [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md#ci)).
 
 ## Contribution boundaries
 

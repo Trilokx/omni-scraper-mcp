@@ -440,7 +440,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="omni-scraper-mcp",
-        description="Omni Scraper MCP server (stdio). Started by an MCP client such as Claude, Codex or Cursor.",
+        description="Omni Scraper MCP server (stdio). Started by an MCP-compatible client.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.parse_args(argv)

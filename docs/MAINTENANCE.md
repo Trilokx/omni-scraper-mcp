@@ -46,7 +46,8 @@ or a provider-side change.
 
 Current pin: version 3.25.0, commit `349ca444b4fda466e74d471dffa2aff36bb997f1`
 (see `vendor/last30days-skill/VENDORED.md`). The copy is unmodified upstream, so an update
-is a plain replacement.
+is a plain replacement. The engine requires a Python 3.12+ interpreter on `PATH` (or
+`LAST30DAYS_PYTHON`); the Omni package itself supports Python 3.11.5+.
 
 1. Check where upstream is: `python tools/vendor_status.py` (read-only, uses the public GitHub API).
 2. Read the upstream changelog between the pinned and the new version. The pinned 3.25.0 is a

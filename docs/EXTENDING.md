@@ -45,7 +45,6 @@ Steps:
 3. Add a test with a fake client (see `tests/test_free_sources.py`, which uses `httpx.MockTransport` through `tests/conftest.py::make_client`). Tests must not use the network or real keys.
 4. Document the source in `docs/CONNECTORS.md`: key requirement, limits and terms-of-service notes.
 5. Read credentials from `omni_scraper/connectors/http.py::RuntimeSettings` and add an empty placeholder to `.env.example`.
-
 6. Never put credentials in URLs you log or raise; pass URLs through `redact()` when you format them into messages.
 
 Run `uv run pytest -q --cov`, `uv run ruff check .` and `uv run mypy .` before opening a PR.

@@ -138,7 +138,6 @@
       "status": "vendored-open-source",
       "transport": "local-cli-and-mcp",
       "endpoints": {
-        "local_mcp": "vendor/last30days-skill/mcp/bin/last30days-pp-mcp",
         "cli": "vendor/last30days-skill/skills/last30days/scripts/last30days.py"
       },
       "auth": {
@@ -215,7 +214,7 @@
         "openrouter_route": "https://openrouter.ai/api/alpha/decisions"
       },
       "auth": {
-        "env_vars": ["TYPESAFE_API_KEY", "OPENROUTER_API_KEY"],
+        "env_vars": ["OPENROUTER_API_KEY"],
         "note": "The current Omni integration uses OpenRouter; a direct TypeSafe route requires separate verification."
       },
       "capabilities": [

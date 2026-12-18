@@ -1,5 +1,12 @@
 # Security Policy
 
+## Supported versions
+
+| Version | Supported |
+|---|---|
+| 0.1.x | Yes |
+| < 0.1.0 | No |
+
 ## Reporting a vulnerability
 
 Do not open a public issue for credentials, authentication bypasses, prompt

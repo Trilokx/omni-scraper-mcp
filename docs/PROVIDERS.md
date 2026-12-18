@@ -8,12 +8,12 @@ official endpoint, capabilities, workflows, skills and documentation for each pr
 
 | Provider | Upstream | Current Omni coverage | Full discovery route |
 |---|---|---|---|
-| Last30Days | Local CLI and local Go MCP | Research runner, status and preflight | `list_provider_tools("last30days")` |
+| Last30Days | Local CLI (vendored 3.25.0 runtime) | Research runner, status and preflight through the built-in subprocess adapter | `list_provider_tools("last30days")` |
 | ScrapeCreators | `https://api.scrapecreators.com/mcp` | Core social search adapters | Dynamic remote MCP tools |
 | Bright Data | `https://mcp.brightdata.com/mcp` | Search, scrape and provider discovery | Dynamic remote MCP tools |
 | Apify | `https://mcp.apify.com` and REST API | Google Maps actor plus generic actor runs | Dynamic remote MCP tools |
 | OpenRouter | `https://openrouter.ai/api` | TypeSafe Jev decisions and Last30Days reasoning | `call_provider_tool("openrouter", ...)` |
-| TypeSafe | Not integrated directly | Jev through OpenRouter plus local fallback | n/a |
+| TypeSafe | Direct API not integrated | Jev through OpenRouter plus local fallback | n/a |
 
 ## Central discovery tools
 
@@ -26,7 +26,8 @@ call_provider_tool(provider, tool_name, arguments)
 ```
 
 This keeps the top-level tool schema small while allowing the agent to discover and
-invoke any upstream tool on demand.
+invoke any upstream tool on demand. Providers without configured credentials are reported
+as skipped or unavailable rather than crashing the server.
 
 ## Why the overlap exists
 

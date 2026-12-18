@@ -2,13 +2,16 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+.env.*
+!.env.example
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.uv-cache/
 build/
 dist/
 *.egg-info/
-data/last30days/
+data/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
@@ -16,3 +19,6 @@ data/last30days/
 .coverage.*
 htmlcov/
 coverage.xml
+.DS_Store
+Thumbs.db
+*.log

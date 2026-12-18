@@ -27,6 +27,9 @@ never belong in the repository; `.env` is git-ignored. Example client config wit
 }
 ```
 
+The exact config file location and format depend on your MCP client; the launch command and
+`env` entries above are the same for all stdio clients.
+
 ## Feeds (the one place)
 
 The `rss` source reads **one** JSON file with an `rss_feeds` object (name to URL):
@@ -58,27 +61,37 @@ Exactly one route is used, checked in this order:
 | Local heuristic | nothing | Default. Recency/engagement/keyword scoring, no network. |
 
 If a remote route fails, the evaluator falls back to the local heuristic. Most users need
-only the first or the last row.
+only the first or the last row. A direct TypeSafe route is not implemented yet; `TYPESAFE_API_KEY`
+is not read by the current code (the evaluator uses OpenRouter or `JEV_API_URL`).
 
 ## Providers
 
 | Variable | Provider |
 |---|---|
-| `SCRAPECREATORS_API_KEY` | ScrapeCreators (social platforms) |
-| `APIFY_API_TOKEN`, `APIFY_ACTOR` | Apify; the actor setting is an example, not a default recommendation |
-| `BRIGHTDATA_API_TOKEN` / `BRIGHTDATA_MCP_URL`, or `BRIGHTDATA_USERNAME` + `BRIGHTDATA_PASSWORD` | Bright Data (hosted MCP or proxy) |
+| `SCRAPECREATORS_API_KEY`, `SCRAPECREATORS_BASE_URL`, `SCRAPECREATORS_MCP_URL` | ScrapeCreators (social platforms) |
+| `APIFY_API_TOKEN`, `APIFY_ACTOR`, `APIFY_MCP_URL` | Apify; the actor setting is an example, not a default recommendation |
+| `BRIGHTDATA_API_TOKEN` / `BRIGHTDATA_MCP_URL`, or `BRIGHTDATA_USERNAME` + `BRIGHTDATA_PASSWORD` (+ `BRIGHTDATA_ZONE`) | Bright Data (hosted MCP or proxy) |
 
 The Bright Data hosted MCP URL carries the token as `?token=`. Omni masks such values in
 errors, logs and MCP output (see [SECURITY-MODEL.md](SECURITY-MODEL.md)), but do not paste
 the URL into issues.
 
-## Runtime and Last30Days
+## Runtime, paths and maintenance
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `OMNI_HTTP_TIMEOUT` | `30` | Seconds per HTTP request |
 | `OMNI_MAX_CONCURRENCY` | `6` | Parallel requests |
-| `OMNI_USER_AGENT` | generic | Use a descriptive one with a contact URL for regular collection |
+| `OMNI_USER_AGENT` | `OmniScraper/1.0 (+https://example.invalid/contact)` | Use a descriptive one with a real contact URL for regular collection |
 | `OMNI_LOG_LEVEL` | `INFO` | Logs go to stderr, never to the MCP stdout stream |
+| `OMNI_CONFIG_DIR` | platform config dir | Location of the user-level `.env` and optional feed/config overrides |
 | `OMNI_DATA_DIR` | `./data` in a checkout, else `~/.local/share/omni-scraper` (Windows `%LOCALAPPDATA%\omni-scraper`) | Last30Days config and memory |
-| `LAST30DAYS_*` | see `.env.example` | Python interpreter, engine path, config and memory directories |
+| `OMNI_RSS_FEEDS_FILE` | bundled feed file | Custom RSS feed JSON for the `rss` source |
+| `OMNI_DRIFT_STRICT` | unset | When set, `provider-drift` / `check_provider_drift` exits non-zero on drift |
+| `LAST30DAYS_*` | see `.env.example` | Python interpreter, engine path, config and memory directories, reasoning provider and optional source credentials |
+
+The Last30Days engine is a separate process and requires Python 3.12+. Set
+`LAST30DAYS_PYTHON` to its interpreter when no Python 3.12+ binary is on `PATH`; the adapter
+otherwise looks for `python3.13`, `python3.12` and `python3`. `OPENROUTER_API_KEY`,
+`SCRAPECREATORS_API_KEY`, `APIFY_API_TOKEN` and Bright Data credentials can also be used by
+the engine when present.

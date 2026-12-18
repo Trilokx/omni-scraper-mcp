@@ -4,4 +4,4 @@ All files here are **synthetic**: invented titles, `example.invalid` URLs, no re
 
 - [`run_omni_scraper.json`](run_omni_scraper.json): result envelope of `run_omni_scraper` / `omni-scraper run --format json`.
 - [`list_omni_sources.json`](list_omni_sources.json): result of `list_omni_sources`.
-- [`mcp-config.json`](mcp-config.json): MCP client configuration for Claude Desktop / Cursor.
+- [`mcp-config.json`](mcp-config.json): generic stdio MCP client configuration (`mcpServers` shape).

@@ -1,0 +1,10 @@
+title = "Omni Scraper MCP gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic token fixture used only by the redaction tests"
+paths = ['''^tests/conftest\.py$''']
+regexTarget = "match"
+regexes = ['''tok_synthetic_0123456789abcdef''']

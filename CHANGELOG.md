@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+All notable changes to this project are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Docs
+- Reworked `README.md` to the showcase structure: hero and badges, one-line positioning,
+  pitch, features, demo, quick start with expected output and time to first result,
+  architecture diagram, configuration table, usage, testing and quality, security,
+  limitations, roadmap, project layout, contributing and credits.
+- Added `docs/README.md`, `docs/DEVELOPMENT.md` and `docs/assets/README.md`; expanded
+  `docs/ARCHITECTURE.md` with a request-flow sequence diagram and trust boundaries;
+  documented the Last30Days Python 3.12+ interpreter requirement and `OMNI_DRIFT_STRICT`.
+- Replaced client-specific quickstart examples with generic stdio MCP client configuration.
+- Removed AI-assistant names from public descriptions, docs and issue templates so the
+  project copy is tool-neutral; added the trademark non-endorsement notice.
+- Integrated the showcase asset set in `docs/assets/` (banner, social preview, project mark,
+  workflow visual and animated overview) with an attribution log for sources, fonts and
+  trademark notices.
+
+### CI and quality
+- Added a full-history gitleaks secret-scan job with a narrow `.gitleaks.toml` allowlist
+  for the synthetic token fixture used by the redaction tests.
+
+## [0.1.0] - 2026-12-18
 
 ### Security
 - Dependency floors raised for open Dependabot alerts: `lxml>=6.2`, `pytest>=9.0.3` (with
@@ -39,8 +63,8 @@
 
 ### Docs
 - New `docs/CONFIGURATION.md` (settings, the single feed file, the evaluation routes);
-  updated quickstart for Claude Code, Claude Desktop, Cursor and Codex.
-- Concrete vendor strategy: pinned version/commit, update procedure, `tools/vendor_status.py`.
+  updated quickstart with generic stdio MCP client configuration.
+- Concrete vendoring strategy: pinned version/commit, update procedure, `tools/vendor_status.py`.
 - Terms-of-service review of built-in sources documented in `docs/CONNECTORS.md`.
 
 ### Earlier cleanup (P0)
@@ -52,3 +76,6 @@
   `skills/dynamic_evasion.py` to `skills/rate_limiter.py`.
 - Make `mypy` clean; rewrite README; add architecture, quickstart, connector, security-model and
   extending docs; add NOTICE, third-party notices, issue/PR templates and Dependabot configuration.
+
+[Unreleased]: https://github.com/Trilokx/omni-scraper-mcp/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Trilokx/omni-scraper-mcp/releases/tag/v0.1.0

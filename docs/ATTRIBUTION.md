@@ -45,5 +45,5 @@ Omni Scraper does not claim to have reinvented these providers. Its contribution
 the central MCP facade, credential model, normalized document schema, discovery and
 passthrough layer, and the integration of evaluation and research workflows.
 
-Provider names, documentation and license notices remain the property of their
-respective owners.
+All product names, logos and brands are property of their respective owners. Use of
+these names, logos and brands does not imply endorsement.
